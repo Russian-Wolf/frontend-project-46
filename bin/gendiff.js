@@ -14,6 +14,7 @@ const helpText = `Usage: gendiff [options]
 
   Options:
     -V, --version        output the version number
+    -f, --format <type>  output format
     -h, --help           display help for command`
 
 let parsed
@@ -22,6 +23,7 @@ try {
     options: {
       help: { type: 'boolean', short: 'h' },
       version: { type: 'boolean', short: 'V' },
+      format: { type: 'string', short: 'f' },
     },
     allowPositionals: true,
   })
@@ -53,10 +55,10 @@ const commands = {
       return 1
     }
 
-    console.log(genDiff(positionals[0], positionals[1]))
+    console.log(genDiff(positionals[0], positionals[1], values.format))
     return 0
   },
 }
 
-const requested = Object.keys(values).find(name => values[name]) ?? 'diff'
+const requested = Object.keys(commands).find(name => values[name]) ?? 'diff'
 process.exitCode = commands[requested]()
